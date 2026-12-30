@@ -1,0 +1,130 @@
+RANDAZZO INFISSI — GESTIONALE V0.7
+==================================
+ANTEPRIMA INTERNA DIMOSTRATIVA. Non pubblicare questa versione in rete e non inserire dati reali.
+Il sito pubblico Randazzo Infissi V1.2.3 non viene modificato.
+
+V0.7 — RILIEVO FOTOGRAFICO ASSISTITO (SOLO SCHIZZO)
+- Apri Fascicoli / Lavori > Infisso > Rilievo.
+- Scatta foto usa il selettore della fotocamera posteriore sui dispositivi compatibili;
+  Importa foto usa il selettore di file/galleria. Se non supportata, usa Importa foto.
+- Foto inserita come sfondo, disegna liberamente sopra. Regola opacità, nascondi/mostra.
+- Per stimare misure: fotografa l'infisso frontalmente, con un riferimento rigido
+  di lunghezza nota e abbastanza grande sullo STESSO piano della quota da rilevare.
+  Evita grandangolo, foto inclinate e oggetti su piani diversi.
+- Calibra fotografia > inserisci la lunghezza reale in mm > Seleziona 2 punti.
+  Tocca i due estremi del riferimento. Rileva larghezza / Rileva altezza:
+  tocca i due estremi dell'intera dimensione. Il risultato (arrotondato a 5 mm)
+  è una quota marcata ≈, da verificare con metro/laser. Niente riconoscimento automatico
+  dell'infisso, correzione prospettiva o AR/LiDAR in questa versione.
+- Le quote univoche passano al disegno tecnico tramite il flusso esistente;
+  i valori manuali nei campi hanno priorità. Se piu quote diverse, scegli nel tecnico.
+  Verifica sempre le misure e confermale prima del preventivo: la fotografia
+  non è un dispositivo metrico certificato né un dato valido per la produzione.
+- Una foto per rilievo, compressa localmente in JPEG (massimo 240.000 caratteri dati);
+  viene salvata insieme allo schizzo nel browser. Nessun caricamento esterno.
+  Il salvataggio dipende dallo spazio localStorage disponibile; non è un archivio reale.
+- Sostituire, rimuovere o ricalibrare la foto rimuove le stime fotografiche precedenti
+  (con conferma se presenti); i tratti e le quote manuali rimangono.
+- Nascondi foto mantiene foto e quote; stampa interna rispetta la visibilità.
+- Disegno tecnico e preventivo invariati. Nessuna fotografia nel PDF del cliente.
+- Da provare su smartphone/tablet reali per verificare fotocamera e precisione.
+- Pulsante temporaneo Azzera dati di prova conservato, da rimuovere prima della produzione.
+
+V0.6.1 — PREVENTIVO E COLLAUDO
+- Il preventivo raggruppa le voci per infisso, con identificativi INF. 01, INF. 02 ecc. e subtotali.
+- Il PDF riporta il riepilogo economico e i disegni tecnici allegati su pagine dedicate (massimo due per pagina).
+- In barra laterale: Azzera dati di prova. Temporaneo, da rimuovere prima dell'uso reale.
+- L'azzeramento cancella anche la numerazione, il listino e tutti i documenti locali.
+  Per mantenere materiali e servizi esistenti, spunta l'opzione dedicata prima di scrivere AZZERA.
+- Chiudi le altre schede del gestionale prima di azzerare. Il reset è irreversibile.
+- Nel codice il pulsante e la funzione sono marcati TEMPORANEO.
+
+AVVIO
+1. Estrai l'intero ZIP in una nuova cartella, separata dal sito pubblico.
+2. Apri la cartella in Visual Studio Code; con Live Server apri index.html.
+   È possibile anche aprire index.html direttamente, ma la persistenza locale dipende dal browser.
+3. Il gestionale funziona senza npm e senza servizi esterni.
+
+NUOVO FLUSSO V0.6 — FASCICOLI / LAVORI
+- Apri Fascicoli / Lavori, crea un fascicolo per un cliente esistente o creane uno direttamente.
+- Puoi avere più lavori per lo stesso cliente; la ricerca filtra per cliente o lavoro.
+- Aggiungi un infisso per ambiente (es. Finestra cucina). Inizia da rilievo a mano libera o disegno tecnico.
+- Registra le quote indicative; Continua al disegno tecnico trasferisce ambiente, cliente, quantità e misure disponibili.
+- Nel tecnico verifica quote e configurazione, seleziona listino (profili, vetro/pannello, ferramenta, posa), conferma e salva.
+- Ripeti per ogni infisso. Il fascicolo conserva entrambi gli elaborati: apertura, modifica, stampa e rimozione sono contestuali.
+- Genera preventivo completo raccoglie tutti gli infissi confermati in una sola bozza, senza scegliere alcun destinatario o documento.
+- Aggiorna preventivo ricalcola le voci dei disegni (anche eventuali modifiche manuali a tali voci); conserva le righe libere aggiunte separatamente. I preventivi non più in bozza non vengono sovrascritti automaticamente.
+- Il listino include solo voci selezionate e disponibili. Aggiungi manualmente materiali assenti (es. pannello pieno) prima di inviare.
+- Se modifichi un disegno, controlla nuovamente la bozza prima di stampare e inviare. Le quote di un disegno tecnico esistente non vengono sovrascritte automaticamente da un nuovo rilievo.
+- Stampa / PDF apre la stampa del browser: seleziona Salva come PDF. Lo schizzo resta interno.
+- Anagrafica e lavoro: aggiorna dati, note e appuntamento del sopralluogo (uno per fascicolo), visibile anche in Agenda.
+- Documenti: fotografie e PDF, massimo 1 MB per file e 2 MB complessivi, solo su questo browser.
+- Comunicazioni: bozze email associate al lavoro. L'invio e l'allegato sono manuali nel client email.
+- Richieste: una nuova richiesta può aprire un fascicolo; i vecchi preventivi restano nell'archivio generale.
+- Archivio precedente in Fascicoli / Lavori: recupera rilievi e disegni copiandoli nel fascicolo corretto; gli originali restano consultabili. Nessuna associazione automatica arbitraria.
+- Per conservare i dati delle versioni precedenti usa lo stesso browser e la medesima origine (es. URL e porta Live Server). Non cancellare localStorage.
+- Collaudo eseguito nel browser: nuovo lavoro, due infissi, trasferimento misure, preventivo, ritorno al fascicolo. Verifica sul tablet, stampa fisica, documenti ed email da effettuare.
+
+FORMULE DIMOSTRATIVE
+Superficie lorda = larghezza * altezza * quantità (in m²).
+Lunghezza indicativa dei profili = [perimetro + (ante-1)*altezza + eventuale traverso] * quantità.
+Non sono incluse detrazioni, sfridi, spessori, giunti, profili delle ante, formule produttore, tolleranze o ottimizzazione tagli.
+Ferramenta e posa: quantità serramenti (non distinta tecnica).
+Sono stime geometriche, non un rilievo automatico né un calcolo per produzione. Validare misure, prezzi e IVA con il professionista.
+I prezzi, il cliente e la richiesta iniziali sono fittizi, solo per testare le funzioni.
+Per altri materiali aggiungere i codici di listino con categorie Profilo, Vetro, Pannello, Ferramenta e unità m, m², pz.
+
+CONSERVAZIONE
+I record di prova sono salvati in localStorage del browser (chiave randazzo_gestionale_demo_v01).
+Non c'è autenticazione, database remoto, sincronizzazione tra dispositivi o backup. La cancellazione dei dati del browser li elimina.
+Per questo motivo non usare il gestionale con clienti reali.
+La numerazione R-/P- numero/anno è locale al browser, non univoca aziendale.
+
+ROADMAP PROPOSTA
+V0.2: perfezionamento disegnatore, gestione più disegni nello stesso preventivo e rilievi per ambiente.
+V0.3: separazione rilievo interno e disegno tecnico da preventivo.
+V0.4: archivi separati, anagrafica contestuale, stampa ed eliminazione, listino solo nel preventivo.
+V0.5: filtro cliente, trasferimento quote tracciate, ripristino listino selettivo.
+V0.7 proposta: import listino aziendale e regole di calcolo per sistemi/profili reali, articoli e manodopera.
+V1.0: verifica delle caratteristiche effettive del piano Aruba Windows scelto; backend e database, account e ruoli, protezione delle sessioni, numerazione atomica centrale, backup,
+       invio delle richieste reali dal sito pubblico, notifiche e invio email con allegato, registrazione dello stato dell'invio.
+V1.x: commesse, ordini, produzione, consegna e assistenza.
+Per il disegno parametrico avanzato: forme non rettangolari, tagli, sezioni, cataloghi dei produttori, eventuale rilievo fotografico calibrato. Non utilizzare misure da foto senza verifica professionale.
+
+STORICO VERSIONI (istruzioni superate dal flusso V0.6)
+
+V0.3 — DUE SEZIONI DI PROGETTAZIONE
+Rilievi a mano libera: taccuino interno da sopralluogo. Usa Schermo intero, dito o penna; annota nome, misure indicative, quantità e note.
+Strumenti: penna, linee, rettangoli, quote, gomma (interi tratti), annulla/ripeti e griglia. Solo penna ignora il tocco nei browser che riconoscono lo stilo.
+Per una quota: scegli Quota, scrivi i millimetri e trascina fra i due estremi. La griglia è orientativa.
+Salva rilievo, quindi Perfeziona nel disegno tecnico. Le misure indicative e la quantità sono riportate come punto di partenza e lo schizzo resta consultabile internamente.
+Disegno tecnico: scegli tipologia, ante e aperture, finitura, materiale, vetro e quote definitive. Conferma esplicitamente misure e configurazione per trasferire il disegno a un preventivo.
+Stampa / PDF mostra solo lo schema tecnico confermato, senza schizzo e note interne del rilievo. Le vecchie bozze con schizzi devono essere perfezionate prima della stampa.
+La conversione è guidata, non riconosce automaticamente i tratti e non rileva fisicamente le misure.
+Test del flusso eseguito con mouse; occorre una prova sul dispositivo touch effettivo.
+
+
+V0.4 — ARCHIVI E SALVATAGGI
+- Nel menu Progettazione: Rilievi a mano libera, Rilievi salvati, Disegno tecnico, Disegni tecnici salvati.
+- Nei fogli di lavoro non compaiono più gli archivi. Gli archivi hanno ricerca, Modifica, Stampa / PDF ed Elimina con conferma; per i rilievi anche Perfeziona.
+- + Nuovo cliente crea una scheda in Clienti, seleziona il nuovo cliente e torna al foglio senza cancellare i dati.
+- Salva rilievo: popup di conferma; soltanto dopo la conferma il foglio viene ripristinato. Perfeziona nel disegno tecnico salva il rilievo con conferma e trasferisce ambiente, cliente, quote indicative e quantità.
+- Salva disegno: popup di conferma; il disegno resta aperto per ulteriori modifiche.
+- Stampa / PDF di un rilievo produce un documento interno; quella del disegno tecnico contiene soltanto la geometria quotata, senza lo schizzo originale. Le misure tecniche non confermate sono marcate BOZZA.
+- Rimosso il listino collegato e la stima economica dal disegnatore. Le voci e i prezzi si inseriscono nel preventivo, dal listino o manualmente. Aggiornando un disegno collegato non si cancellano le voci preesistenti: verificare quantità e prezzi dopo ogni modifica.
+- Eliminare un elemento dall'archivio non elimina le copie nei preventivi già creati.
+- La persistenza resta locale e dimostrativa. Prima dell'uso reale serviranno autenticazione, database e backup.
+
+V0.5 — FILTRO CLIENTE, QUOTE E LISTINO
+- In Rilievi salvati e Disegni tecnici salvati scegli un cliente nel filtro dedicato. La ricerca testuale può essere combinata con il filtro.
+- Perfeziona riporta l'ambiente, il cliente, la quantità e le misure sommarie. Legge anche le quote numeriche inserite con lo strumento Quota e tracciate sul foglio (orizzontali e verticali).
+- Le misure indicate esplicitamente nei campi hanno priorità. Se per un asse ci sono più valori diversi, scegli la misura dal menu nel disegno tecnico oppure inseriscila a mano. Le quote oblique o fuori dall'intervallo tecnico 200–6000 mm non vengono assegnate automaticamente. Il sistema non interpreta la scrittura a mano libera con la penna, né deduce misure dai pixel.
+- Se mancano larghezza o altezza, il disegno tecnico non inventa un valore; inserisci e conferma entrambe prima del preventivo. Le quote tracciate possono rappresentare dimensioni parziali: verifica sempre quelle complessive.
+- Ripristinato il Listino collegato, con selezioni facoltative: profilo, vetro/pannello, ferramenta, posa/servizio. Nella V0.5 il nuovo disegno partiva con le voci non selezionate; dalla V0.5.1 le quattro voci vengono preselezionate se disponibili. La stima economica mostra esclusivamente le voci selezionate.
+- Trasferendo un disegno esistente si sostituiscono le sue righe di listino ricalcolate; le altre righe, incluse quelle manuali, non vengono modificate. I preventivi già salvati restano invariati finché non aggiorni esplicitamente il disegno collegato.
+- Test: quote tracciate 1460 × 1810 mm salvate, filtro cliente, perfezionamento e trasferimento al preventivo con sole due voci selezionate. Controllo anche delle quote ambigue e del ricalcolo senza duplicazioni.
+
+V0.5.1 — LISTINO COMPLETO DI DEFAULT
+- I nuovi disegni (anche da rilievo) selezionano profili, vetro/pannello, ferramenta e posa in opera, se disponibili nel listino.
+- Le voci possono essere escluse singolarmente; nel preventivo vengono trasferite solo quelle selezionate. Il pulsante Ripristina completo permette di ricaricare le quattro voci anche in un disegno già salvato.
+- Se il materiale o il vetro cambia, viene ricercata una voce corrispondente; se non disponibile, resta Non includere. Nessun prezzo inventato.
